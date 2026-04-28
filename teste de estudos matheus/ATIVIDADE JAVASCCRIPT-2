@@ -1,0 +1,7 @@
+let soma = 0;
+
+for (let i = 0 ; i < 5; i++) {
+    let numero = parseFloat(prompt("digite um número: "))
+    soma += numero
+}
+alert("A soma dos números é: " + soma)

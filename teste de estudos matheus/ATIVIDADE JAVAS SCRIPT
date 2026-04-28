@@ -1,0 +1,10 @@
+let nome = prompt("digite seu nome: ");
+alert("ola " + nome + " seja bem vindo(a)");
+let salari = parseFloat(prompt("digite seu salario: "));
+let porcentagem = parseFloat(prompt("digite a porcentagem do seu bônus: "));
+
+const bonus = salario * (porcentagem / 100);
+let salarioFinal = salario + bonus;
+
+console.log("oi " + nome + ", seu salário final é: " + salarioFinal.toFixed(2)
+);

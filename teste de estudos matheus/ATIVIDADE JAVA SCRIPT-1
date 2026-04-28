@@ -1,0 +1,15 @@
+let numero = parseFloat(prompt("escolha a opção que você de 1 a 10:"));
+
+if (numero === 1) {
+    let a = parseFloat(prompt("escolha o valor de a: "))
+    let b = parseFloat(prompt("escolha o valor de b: "))
+    let c = parseFloat(prompt("escolha o valor de c: "))
+    let calculo = a + b;
+
+} if (calculo > c) {
+    console.log("a soma de" + calculo + "é maior que " + c)
+} else if (calculo < c) {
+    console.log("a soma de" + calculo + "é menor que " + c)
+} else {
+    console.log("isso não existe")
+}

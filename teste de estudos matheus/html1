@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Armazém Profissional 3D + Controle de Estoque</title>
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+<style>
+body{margin:0;display:flex;height:100vh;font-family:Arial;background:#f3f4f6}
+.painel{width:380px;background:#fff;padding:20px;overflow:auto;box-shadow:2px 0 10px rgba(0,0,0,.1)}
+#viewer3d{flex:1}
+input,button{width:100%;padding:10px;margin-bottom:10px;border:1px solid #ccc;border-radius:8px}
+button{background:#2563eb;color:white;border:none;font-weight:bold;cursor:pointer}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #ddd;padding:8px;text-align:center;font-size:13px}
+</style>
+</head>
+<body>
+<div class="painel">
+<h2>Sistema de Estoque + Layout 3D</h2>
+<input id="produto" placeholder="Nome do produto">
+<input id="quantidade" type="number" placeholder="Quantidade">
+<input id="corredor" placeholder="Corredor (A/B/C)">
+<button onclick="adicionarProduto()">Adicionar Produto</button>
+<table>
+<thead><tr><th>Produto</th><th>Qtd</th><th>Local</th></tr></thead>
+<tbody id="tabela"></tbody>
+</table>
+</div>
+<div id="viewer3d"></div>
+<script>
+let produtos=[];
+let scene,camera,renderer;
+
+function adicionarProduto(){
+ const nome=document.getElementById('produto').value;
+ const qtd=parseInt(document.getElementById('quantidade').value);
+ const corredor=document.getElementById('corredor').value;
+ if(!nome||!qtd||!corredor) return alert('Preencha tudo');
+ produtos.push({nome,qtd,corredor});
+ atualizarTabela();
+}
+
+function atualizarTabela(){
+ let tb=document.getElementById('tabela');
+ tb.innerHTML='';
+ produtos.forEach(p=>{
+ tb.innerHTML += `<tr><td>${p.nome}</td><td>${p.qtd}</td><td>${p.corredor}</td></tr>`;
+ });
+}
+
+function criarParede(x,y,z,w,h,d){
+ const mesh=new THREE.Mesh(
+ new THREE.BoxGeometry(w,h,d),
+ new THREE.MeshStandardMaterial({color:0x333333})
+ );
+ mesh.position.set(x,y,z);
+ scene.add(mesh);
+}
+
+function criarPrateleira(x,z){
+ const rack=new THREE.Mesh(
+ new THREE.BoxGeometry(2,4,8),
+ new THREE.MeshStandardMaterial({color:0xbdbdbd})
+ );
+ rack.position.set(x,2,z);
+ scene.add(rack);
+}
+
+function criarCaminhao(x,z,color){
+ const truck=new THREE.Mesh(
+ new THREE.BoxGeometry(4,2,2),
+ new THREE.MeshStandardMaterial({color})
+ );
+ truck.position.set(x,1,z);
+ scene.add(truck);
+}
+
+function init(){
+ scene=new THREE.Scene();
+ scene.background=new THREE.Color(0xe5e7eb);
+ camera=new THREE.PerspectiveCamera(75,(window.innerWidth-380)/window.innerHeight,0.1,1000);
+ renderer=new THREE.WebGLRenderer({antialias:true});
+ renderer.setSize(window.innerWidth-380,window.innerHeight);
+ document.getElementById('viewer3d').appendChild(renderer.domElement);
+
+ scene.add(new THREE.AmbientLight(0xffffff,0.8));
+ const light=new THREE.DirectionalLight(0xffffff,1);
+ light.position.set(10,20,10);
+ scene.add(light);
+
+ const piso=new THREE.Mesh(
+ new THREE.BoxGeometry(30,0.2,20),
+ new THREE.MeshStandardMaterial({color:0xffffff})
+ );
+ piso.position.y=0;
+ scene.add(piso);
+
+ criarParede(0,3,-10,30,6,0.5);
+ criarParede(-15,3,0,0.5,6,20);
+ criarParede(15,3,0,0.5,6,20);
+ criarParede(0,3,10,30,6,0.5);
+
+ criarPrateleira(5,0);
+ criarPrateleira(9,0);
+ criarPrateleira(5,-6);
+ criarPrateleira(9,-6);
+
+ criarCaminhao(-8,-6,0xaa0000);
+ criarCaminhao(-8,-2,0x0000aa);
+
+ camera.position.set(0,18,22);
+ camera.lookAt(0,0,0);
+ animate();
+}
+
+function animate(){requestAnimationFrame(animate);renderer.render(scene,camera)}
+init();
+</script>
+</body>
+</html>

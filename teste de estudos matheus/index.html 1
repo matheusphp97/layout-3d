@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layout 3D de Armazém</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: Arial;
+    }
+
+    canvas {
+      display: block;
+    }
+
+    .titulo {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+<div class="titulo">
+  Sistema 3D de Armazém
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/examples/js/controls/OrbitControls.js"></script>
+
+<script>
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xf0f0f0);
+
+const camera = new THREE.PerspectiveCamera(
+  75,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  1000
+);
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: true
+});
+
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+
+camera.position.set(20, 20, 20);
+controls.update();
+
+const luz = new THREE.DirectionalLight(0xffffff, 1);
+luz.position.set(10, 20, 10);
+scene.add(luz);
+
+const luzAmbiente = new THREE.AmbientLight(0xffffff, 0.6);
+scene.add(luzAmbiente);
+
+const chao = new THREE.Mesh(
+  new THREE.BoxGeometry(40, 1, 30),
+  new THREE.MeshStandardMaterial({ color: 0xdddddd })
+);
+chao.position.y = -0.5;
+scene.add(chao);
+
+function criarPrateleira(x, z) {
+  const prateleira = new THREE.Mesh(
+    new THREE.BoxGeometry(2, 4, 8),
+    new THREE.MeshStandardMaterial({ color: 0x999999 })
+  );
+  prateleira.position.set(x, 2, z);
+  scene.add(prateleira);
+}
+
+criarPrateleira(5, 0);
+criarPrateleira(10, 0);
+criarPrateleira(15, 0);
+
+function criarCaminhao(x, z, cor) {
+  const caminhao = new THREE.Mesh(
+    new THREE.BoxGeometry(4, 2, 2),
+    new THREE.MeshStandardMaterial({ color: cor })
+  );
+  caminhao.position.set(x, 1, z);
+  scene.add(caminhao);
+}
+
+criarCaminhao(-10, -8, 0xff0000);
+criarCaminhao(-5, -8, 0x0000ff);
+
+function animate() {
+  requestAnimationFrame(animate);
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+animate();
+
+window.addEventListener("resize", () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+let tempo = parseFloat(prompt("digite um número inteiro: "))
+let i = 1
+
+while (i <= tempo) {
+    console.log(i)
+    i++
+}
